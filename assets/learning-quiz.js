@@ -260,7 +260,7 @@
     if (existing && existing.date === today && !existing.completedAt) return existing;
     const unique = selectDailyTerms(termIds, requiredTermIds);
     mem.dailyLearning = {
-      date: today, selectionVersion: 3, planTermIds: (termIds || []).slice(), requiredTermIds: (requiredTermIds || []).slice(),
+      date: today, selectionVersion: 4, planTermIds: (termIds || []).slice(), requiredTermIds: (requiredTermIds || []).slice(),
       startedAt: Date.now(), completedAt: 0, index: 0,
       questions: unique.map(function (termId) {
         const q = pick(termId);
@@ -275,7 +275,7 @@
     const s = window.Mem.state.dailyLearning;
     if (!s || s.date !== dayKey()) return null;
     // 尚未作答的旧会话改用跨知识点随机抽题；已有作答保留原序和历史。
-    if (!s.completedAt && !s.feedback && s.selectionVersion !== 3) {
+    if (!s.completedAt && !s.feedback && s.selectionVersion !== 4) {
       if (!(s.responses || []).length) {
         const plan = window.Mem.plan();
         const items = plan.items.filter(function (item) { return !item.done && item.termId; });
@@ -297,7 +297,7 @@
         s.questions = answered.concat(pending);
         s.index = answered.length;
       }
-      s.selectionVersion = 3;
+      s.selectionVersion = 4;
       window.Mem.save();
     }
     if (!s.completedAt && s.feedback && s.responses.length === s.questions.length) {
