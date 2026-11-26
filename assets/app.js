@@ -220,6 +220,8 @@
      侧栏
      ============================================================ */
   function renderSidebar() {
+    const kbCount = $('#kbCount');
+    if (kbCount) kbCount.textContent = String((window.KNOWLEDGE_BASE || []).length);
     const rq = window.SpacedReview.due();
     const rc = $('#reviewCount');
     if (rc) { rc.textContent = rq.length ? String(rq.length) : ''; rc.className = 'nav-count' + (rq.length ? ' hot' : ''); }
